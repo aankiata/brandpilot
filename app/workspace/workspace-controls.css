@@ -1,0 +1,51 @@
+.workspace-topbar button.text-link {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  background-image: none;
+  box-shadow: none;
+  font-family: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  cursor: pointer;
+}
+
+.workspace-topbar .text-link:hover {
+  color: var(--ivory);
+  background: transparent;
+}
+
+.workspace-topbar .text-link:focus-visible {
+  outline: none;
+  box-shadow: 0 1px 0 var(--champagne);
+}
+
+.workspace-topbar .text-link:active {
+  color: var(--champagne);
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+@media (max-width: 760px) {
+  .workspace-topbar-actions {
+    gap: 0;
+    flex-shrink: 0;
+  }
+
+  .workspace-topbar-actions .pill,
+  .workspace-topbar-actions button.text-link {
+    display: none;
+  }
+
+  .workspace-topbar-actions a.text-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    white-space: nowrap;
+  }
+}

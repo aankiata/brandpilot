@@ -1,0 +1,29 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+.env*
+!.env.example
+coverage/
+.DS_Store
+Thumbs.db
+# Local browser review profiles and test artifacts
+/browser-review/
+
+# Dependencies
+/node_modules/
+
+# Next.js build output
+/.next/
+/out/
+
+# Deployment
+/.vercel/
+
+# Environment files
+.env*
+!.env.example
+
+# Logs and TypeScript cache
+*.log
+*.tsbuildinfo
