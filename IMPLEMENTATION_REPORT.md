@@ -2,9 +2,9 @@
 
 ## Summary
 
-BRANDPILOT is now a connected local prototype for the *The Quiet Arrival* campaign. The work preserves the campaign concept and existing project, adds structured workflow state across all seven modules, strengthens the cinematic scroll experience, and exposes evidence, risk, scoring, and measurement boundaries in the interface.
+BRANDPILOT is a connected, browser-local frontend prototype built around *The Quiet Arrival* campaign concept. It brings seven campaign-workflow modules together with a six-chapter cinematic experience and makes evidence, risks, evaluation criteria, and measurement requirements visible.
 
-The requested 9.5/10 acceptance level is not justified by the available inputs. The prototype has no cleared continuous vehicle footage, no verified audience research, no complete source masters or rights package, no measured campaign data, and no production analytics service. Scores and outputs in the workspace are illustrative and human editable.
+It is a concept and engineering demonstration, not a production campaign platform. It does not include cleared continuous vehicle footage, verified audience research, high-resolution source masters or complete rights clearances, measured campaign results, or production analytics. Workspace scores and sample outputs are illustrative and human-editable; no live AI service is connected.
 
 ## Initial project audit
 
@@ -49,9 +49,9 @@ The evaluation interface reports a 0–30 total. Its scores are deliberately edi
 - Browser routes: `/`, `/workspace`, and all seven workspace module routes loaded in the production build.
 - Cinematic behavior: all six chapter positions were inspected; reverse scrolling returned to Chapter 01. The WebGL treatment reported ready on desktop. Reduced-motion mode selected the simplified fallback.
 - Workspace interactions: edited strategy persisted across routes; an alternative was created and approved; scene planning, evaluation answer/score, and a risk status changed and persisted; no interaction-script exceptions were reported.
-- CTA: `View Campaign` remains a working link to `/campaign/the-quiet-arrival`. In normal, hover, keyboard-focus, and active states, its link has no border, background box, pseudo-element, or shadow. Focus receives only the intended champagne underline. The refreshed close-up is [verified-cta-closeup.png](./browser-review/verified-cta-closeup.png).
+- CTA: `View Campaign` links to `/campaign/the-quiet-arrival`. Its normal, hover, keyboard-focus, and active states were inspected. The link uses the intended champagne underline for keyboard focus without an additional background box or shadow.
 - Assets and responsive layout: after awaiting image decode, all nine images on the Creative Direction and Campaign Engineering pages loaded at 1024 × 768; the final focused browser pass reported no failed network responses. The 390px mobile viewport had a 390px document width and a labelled `Workspace modules` navigation.
-- Browser evidence: six chapter screenshots, a command-centre screenshot, module screenshots, a campaign page capture, and a browser scroll recording are in [browser-review](./browser-review/).
+- Public project previews: Selected campaign and workspace screenshots, the seven-module workflow diagram, and the website walkthrough are available in [`docs/assets/`](./docs/assets/). These are presentation assets, not a complete browser-testing evidence archive.
 
 ## Remaining limitations
 
@@ -63,11 +63,16 @@ The evaluation interface reports a 0–30 total. Its scores are deliberately edi
 6. The prototype has no backend, authentication, multi-user collaboration, remote approvals, or live AI provider.
 7. A generic 404 console entry appeared during the broad route sweep. The focused follow-up asset/network audit returned no failed responses, and all inspected route images decoded; the transient console entry was not traced to a persistent critical defect.
 
-## Evidence files
 
-- [Six-chapter browser recording](./browser-review/quiet-arrival-browser-scroll.webm)
-- [Campaign page capture](./browser-review/campaign-full-page.png)
-- [Command-centre capture](./browser-review/command-centre-full-page.png)
-- [Final CTA close-up](./browser-review/verified-cta-closeup.png)
-- [Chapter 01](./browser-review/current-chapter-01.png) · [Chapter 02](./browser-review/current-chapter-02.png) · [Chapter 03](./browser-review/current-chapter-03.png) · [Chapter 04](./browser-review/current-chapter-04.png) · [Chapter 05](./browser-review/current-chapter-05.png) · [Chapter 06](./browser-review/current-chapter-06.png)
-- [Creative Direction route](./browser-review/creative-direction-final.png) · [Campaign Engineering route](./browser-review/campaign-engine-final.png) · [Mobile workspace](./browser-review/workspace-mobile-final.png)
+## Public project assets
+
+The following published assets provide visual previews of the implementation:
+
+- [Campaign experience screenshot](./docs/assets/brandpilot-campaign-screenshot.png)
+- [Workspace overview screenshot](./docs/assets/brandpilot-workspace-screenshot.png)
+- [Creative strategy screenshot](./docs/assets/brandpilot-creative-strategy-screenshot.png)
+- [Evaluation module screenshot](./docs/assets/brandpilot-evaluation-screenshot.png)
+- [Seven-module workflow diagram](./docs/assets/brandpilot-workflow.png)
+- [Website walkthrough (MP4)](./docs/assets/brandpilot-demo.mp4)
+
+These are selected presentation assets, not a complete browser-testing evidence archive.
