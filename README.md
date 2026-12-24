@@ -10,13 +10,19 @@
 
 The live experience uses **The Quiet Arrival**, an independent campaign concept using the Mercedes-Maybach EQS 680 SUV as its creative context.
 
-### Watch the walkthrough
+### Watch the website walkthrough
 
-[![BRANDPILOT demo preview](docs/design-exploration/BRANDPILOT·TheQuietArrivalconceptdeck.mp4)](docs/assets/brandpilot-demo.mp4)
+[![BRANDPILOT live demo](docs/assets/brandpilot-campaign-screenshot.png)](docs/assets/brandpilot-demo.mp4)
 
-[**Watch the full 39-second walkthrough (MP4)**](docs/assets/brandpilot-demo.mp4)
+[**Watch the full website walkthrough (MP4)**](docs/assets/brandpilot-demo.mp4)
 
-The walkthrough is a continuous screen-focused edit from footage of the deployed prototype. The laptop display has been perspective-corrected and enlarged so the interface is easier to inspect. The project itself remains interactive; the video is a guided preview, not a raw desktop screen recording.
+A 43-second browser-recorded walkthrough of the deployed BRANDPILOT prototype, featuring the campaign experience and seven connected workspace modules. The video includes an opening title, section labels and closing card.
+
+### Original UI/UX design exploration
+
+[**Watch the original Canva UI/UX presentation (MP4)**](docs/design-exploration/BRANDPILOT·TheQuietArrivalconceptdeck.mp4)
+
+This presentation documents the original design exploration behind BRANDPILOT.
 
 ### A few screens
 
