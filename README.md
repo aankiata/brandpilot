@@ -4,6 +4,10 @@
 
 > Functional frontend prototype · Independent concept study · Not commissioned, affiliated with, or endorsed by Mercedes-Benz.
 
+## Contents
+
+[Live demo](#live-demo) · [Product idea](#the-product-idea) · [Seven modules](#seven-connected-modules) · [Implementation](#what-is-implemented) · [Architecture](#architecture) · [Tech stack](#tech-stack) · [Run locally](#run-locally) · [Engineering decision](#one-key-engineering-decision) · [Project status](#project-status-and-verification) · [Case study](#short-case-study) · [Limitations](#known-limitations) · [Roadmap](#roadmap) · [Licensing](#licensing-and-reuse) · [Project notes](#project-notes)
+
 ## Live demo
 
 **[Open BRANDPILOT](https://brandpilot-mu.vercel.app/)** · [Workspace](https://brandpilot-mu.vercel.app/workspace) · [GitHub repository](https://github.com/aankiata/brandpilot)
@@ -64,6 +68,40 @@ The intended workflow is iterative: evidence and audience understanding inform s
 
 **Important:** the workspace demonstrates interaction and workflow design. It does not call an AI model. Creative outputs and workflow actions are illustrative frontend behaviour, not live AI-generated results or production integrations.
 
+## Architecture
+
+BRANDPILOT is organised around two connected frontend experiences: a cinematic campaign experience and a seven-module campaign intelligence workspace.
+
+```mermaid
+flowchart TB
+    USER["Visitor"] --> APP["Next.js App Router"]
+
+    APP --> CAM["Campaign Experience<br/>/"]
+    APP --> WORK["Campaign Workspace<br/>/workspace"]
+
+    CAM --> STORY["CampaignExperience<br/>CinematicStory"]
+    STORY --> GSAP["GSAP + ScrollTrigger<br/>Six-chapter timeline"]
+    STORY --> THREE["ThreeImageStage<br/>Three.js + GLSL effects"]
+    STORY --> FALLBACK["DOM image fallback<br/>Reduced motion / no WebGL"]
+
+    WORK --> SHELL["WorkspaceShell<br/>WorkspacePages"]
+    SHELL --> MODULES["Seven workflow modules"]
+
+    MODULES --> MODEL["workspace-model.ts<br/>Evidence, strategy, risks, KPIs"]
+    MODULES --> STATE["WorkspaceState.tsx<br/>Edits, reviews, revisions"]
+
+    STATE --> STORAGE["Browser localStorage<br/>Current browser only"]
+
+    STATE -.-> LIMIT["No backend, authentication,<br/>live AI or analytics"]
+```
+
+### Architecture notes
+
+- **Campaign experience:** A shared GSAP timeline coordinates the six-chapter photographic story, with Three.js image-based effects and a DOM fallback.
+- **Workspace:** Seven modules use shared strategy and workflow data, with connected review and status changes.
+- **State management:** React context manages workspace state; `localStorage` provides browser-local persistence.
+- **Current boundary:** No server-side database, authentication, remote collaboration, live AI provider or analytics service is connected.
+
 ## Tech stack
 
 - **Application:** Next.js, React, TypeScript
@@ -105,6 +143,49 @@ The six chapters are orchestrated by one reversible GSAP master timeline. That k
 
 This lets the prototype demonstrate advanced creative technology while retaining a usable path for more devices and accessibility settings. The shader operates on photographed image planes; it does not simulate vehicle geometry.
 
+## Project status and verification
+
+**Status:** Deployed independent frontend prototype. Built for product exploration, technical demonstration and portfolio review. Not intended as a production-ready SaaS platform.
+
+### Implementation status
+
+| Area | Status | Details |
+|---|---|---|
+| Campaign experience | Implemented | Six-chapter GSAP-driven photographic experience |
+| Workspace | Implemented | Seven connected frontend modules |
+| Workflow interactions | Implemented | Editable outputs, review states, checklists and risk tracking |
+| Browser persistence | Implemented | State saved using localStorage |
+| Responsive experience | Implemented | Desktop and mobile layouts with reduced-motion fallback |
+| Backend and authentication | Not implemented | No server-side application or user accounts |
+| AI integration | Not implemented | No live LLM API or AI agent |
+| Analytics | Not implemented | KPI definitions only; no live tracking |
+| Multi-user collaboration | Not implemented | Workspace state is browser-local |
+
+### Verification performed
+
+The implementation verification included:
+
+- **Production build:** Passed during the final implementation review. This was an implementation-stage check, not an automated CI result.
+- **Route checks:** The campaign page, workspace overview and seven workspace module routes were checked in the production build.
+- **Workspace interactions:** Editing outputs, changing review decisions, updating risks and changing evaluation scores were manually checked for browser-local persistence.
+- **Responsive layout:** A 390px mobile viewport was inspected, including the workspace navigation.
+- **Motion and rendering:** The reduced-motion fallback and WebGL/DOM presentation paths were inspected.
+
+### Automated testing
+
+No automated unit-test or end-to-end test suite is currently configured. There is no `npm test` command or GitHub Actions CI workflow in this repository.
+
+Available project checks:
+
+```bash
+npm run typecheck
+npm run build
+```
+
+These commands can be used for local TypeScript and production-build verification. Manual verification does not replace an automated regression-testing suite.
+
+**Verification scope:** Checks described above are implementation-stage checks, not an independent security, accessibility, performance or production-readiness audit.
+
 ## Short case study
 
 ### Challenge
@@ -145,6 +226,22 @@ Test the workflow with marketing practitioners; validate Indian audience hypothe
 3. **Prototype selective AI assistance:** start with one or two well-defined workflows, with evidence traceability, guardrails and human approval.
 4. **Make measurement real:** define event schemas, consent and privacy handling, baselines and a small set of observable KPIs.
 5. **Test with users:** evaluate whether the workflow helps marketing and creative teams make clearer decisions.
+
+## Licensing and reuse
+
+This repository currently does not include a project-level license for the original BRANDPILOT source code. Public visibility on GitHub does not automatically grant permission to copy, modify, redistribute or commercially reuse that code.
+
+### Third-party assets
+
+Some assets included in this repository are subject to separate ownership and licensing terms:
+
+- **Vehicle photography:** Images credited to Oskar Bakke / Mercedes-Benz Photopass. These are 1024px preview renditions. Their use remains subject to the original source terms and applicable image and talent permissions. Confirm clearance before reuse or commercial publication.
+- **Fonts:** Cormorant Garamond and Inter are distributed under their respective SIL Open Font License terms. See `public/assets/licenses/`.
+- **Trademarks and product imagery:** Mercedes-Benz, Mercedes-Maybach and EQS names and associated marks belong to their respective owners. Their appearance in this project does not imply affiliation or endorsement.
+
+The inclusion of third-party assets in this repository does not grant permission to reuse them.
+
+For asset provenance and review information, see [Asset Notes](public/assets/ASSET_NOTES.md) and the [Photo Manifest](public/assets/photo_manifest.csv).
 
 ## Project notes
 
