@@ -1,34 +1,87 @@
 # BRANDPILOT · Precision. Presence in Motion.
 
-An independent, locally runnable frontend prototype for a premium automotive campaign and brand-intelligence workspace. It is a concept demonstration, not a commissioned, affiliated, or endorsed Mercedes-Benz product.
+**BRANDPILOT is an independent brand-intelligence and campaign-engineering prototype for brand strategists and marketing teams exploring how brand knowledge, audience understanding, creative development, campaign planning and evaluation could work as one connected system.**
 
-## Requirements
+> Functional frontend prototype · Independent concept study · Not commissioned, affiliated with, or endorsed by Mercedes-Benz.
 
-- Node.js 20.9 or newer (Node.js 22 LTS recommended)
-- npm 10 or newer
-- The sibling GSAP checkout at `D:\Codex_projects\GSAP` for the current local dependency declaration
+## Live demo
 
-The workspace did not contain an existing BRANDPILOT codebase. This project was created as `D:\Codex_projects\BRANDPILOT`; the source media folders remain intact.
+**[Open BRANDPILOT](https://brandpilot-mu.vercel.app/)** · [Workspace](https://brandpilot-mu.vercel.app/workspace) · [GitHub repository](https://github.com/aankiata/brandpilot)
 
-## Run in Visual Studio Code on Windows
+The live experience uses **The Quiet Arrival**, an independent campaign concept using the Mercedes-Maybach EQS 680 SUV as its creative context.
 
-1. Open `D:\Codex_projects\BRANDPILOT` in Visual Studio Code.
-2. Open **Terminal → New Terminal**.
-3. Install dependencies:
+### Watch the walkthrough
 
-   ```bash
-   npm install
-   ```
+[![BRANDPILOT demo preview](docs/design-exploration/BRANDPILOT·TheQuietArrivalconceptdeck.mp4)](docs/assets/brandpilot-demo.mp4)
 
-4. Start the local development server:
+[**Watch the full 39-second walkthrough (MP4)**](docs/assets/brandpilot-demo.mp4)
 
-   ```bash
-   npm run dev
-   ```
+The walkthrough is a continuous screen-focused edit from footage of the deployed prototype. The laptop display has been perspective-corrected and enlarged so the interface is easier to inspect. The project itself remains interactive; the video is a guided preview, not a raw desktop screen recording.
 
-5. Open `http://localhost:3000`.
+### A few screens
 
-Useful commands:
+| Campaign experience | Workspace overview |
+|---|---|
+| ![The Quiet Arrival campaign](docs/assets/brandpilot-campaign-screenshot.png) | ![BRANDPILOT workspace](docs/assets/brandpilot-workspace-screenshot.png) |
+
+| Creative strategy | Evaluation |
+|---|---|
+| ![Creative strategy module](docs/assets/brandpilot-creative-strategy-screenshot.png) | ![Evaluation module](docs/assets/brandpilot-evaluation-screenshot.png) |
+
+## The product idea
+
+Brand strategy, audience understanding, creative development, production planning and campaign measurement can become fragmented across teams and tools. BRANDPILOT explores a connected workflow that keeps the reasoning behind a campaign visible as work moves from brand understanding to execution and review.
+
+### Seven connected modules
+
+![BRANDPILOT seven-module workflow](docs/assets/brandpilot-workflow.png)
+
+| Module | What it explores |
+|---|---|
+| **01 · Brand DNA Intelligence** | Brand positioning, voice, communication principles, product context and guardrails. |
+| **02 · Audience & Cultural Intelligence** | Audience hypotheses, motivations, barriers and Indian cultural context. |
+| **03 · Creative Strategy Intelligence** | The reasoning chain from brand truth and human truth to a campaign proposition. |
+| **04 · Creative Direction Studio** | Creative territories, concepts, narrative and art direction. |
+| **05 · Campaign Engineering Engine** | Campaign architecture, scene planning, scripts, deliverables and production requirements. |
+| **06 · Brand & Creative Evaluation** | Structured review across brand alignment, audience relevance, originality, product accuracy, execution and measurement readiness. |
+| **07 · Experience & Performance Intelligence** | Customer-journey thinking, KPI definitions and measurement planning. |
+
+The intended workflow is iterative: evidence and audience understanding inform strategy; strategy informs creative direction and production; evaluation and measurement planning feed the next round of decisions. Human review remains part of the process.
+
+## What is implemented
+
+- A six-chapter, image-led campaign experience with a scroll-driven GSAP timeline and chapter navigation.
+- A Three.js / GLSL image stage on capable desktop devices, with restrained refraction, reflections, particles and image-plane camera motion. This is **image-based 2.5D**, not a real-time 3D vehicle model.
+- A DOM-image fallback for devices where WebGL is unavailable, small screens and reduced-motion preferences.
+- Seven connected workspace modules with browser-local state, editable sample outputs, simulated edit/regenerate/compare/reject/approve actions, review checklists and a 30-point evaluation scorecard.
+- Local Cormorant Garamond and Inter font assets.
+
+**Important:** the workspace demonstrates interaction and workflow design. It does not call an AI model. Creative outputs and workflow actions are illustrative frontend behaviour, not live AI-generated results or production integrations.
+
+## Tech stack
+
+- **Application:** Next.js, React, TypeScript
+- **Animation:** GSAP, `@gsap/react`, ScrollTrigger
+- **Creative technology:** Three.js, custom GLSL shader
+- **Browser state:** React state and `localStorage`
+- **Styling:** CSS
+
+Exact dependency versions are recorded in `package.json` and `package-lock.json`.
+
+## Run locally
+
+**Requirements:** Node.js 20.9 or newer (Node.js 22 LTS recommended) and npm 10 or newer.
+
+```bash
+git clone https://github.com/aankiata/brandpilot.git
+cd brandpilot
+npm ci
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+Useful checks:
 
 ```bash
 npm run typecheck
@@ -36,58 +89,63 @@ npm run build
 npm run start
 ```
 
-`npm run start` serves the production build after `npm run build`.
+`npm run start` serves the production build after `npm run build`. **No separate GSAP checkout is required**; GSAP is installed from npm and locked in the repository's package lockfile.
 
-## GSAP setup
+## One key engineering decision
 
-The local checkout at `D:\Codex_projects\GSAP` is the official GSAP 3.15.1 package-shaped source tree. Its `package.json` exports ESM, CommonJS, plugin entry points and TypeScript declarations; it includes `src`, `esm`, `dist` and `types`, and its ScrollTrigger source is present. This app uses the correct package imports (`gsap`, `gsap/ScrollTrigger`) and `@gsap/react`'s `useGSAP` hook. It does not copy the entire GSAP repository into the application.
+**Keep the campaign sequence coherent without making WebGL a requirement.**
 
-`package.json` points to `file:../GSAP`, so keep the two folders as siblings. If you move BRANDPILOT elsewhere, update that dependency to an installed `gsap` 3.15.x package or to the new relative location, then run `npm install` again. The checked-in GSAP standard license file remains with the source checkout.
+The six chapters are orchestrated by one reversible GSAP master timeline. That keeps imagery, copy, progress and chapter navigation in sync as the viewer scrolls forward or backward. The Three.js shader is a progressive visual layer rather than the source of truth: the DOM image sequence remains available when WebGL is unavailable or reduced motion is preferred.
 
-## Routes
+This lets the prototype demonstrate advanced creative technology while retaining a usable path for more devices and accessibility settings. The shader operates on photographed image planes; it does not simulate vehicle geometry.
 
-- `/` — public cinematic campaign story
-- `/campaign/the-quiet-arrival` — campaign route
-- `/workspace` — campaign workspace overview
-- `/workspace/brand-dna`
-- `/workspace/audience`
-- `/workspace/creative-strategy`
-- `/workspace/creative-direction`
-- `/workspace/campaign-engine`
-- `/workspace/evaluation`
-- `/workspace/experience-performance`
+## Short case study
 
-## What is implemented
+### Challenge
 
-- One GSAP master timeline choreographs six named chapters, pinned and scrubbed on desktop and sticky with native scrolling on mobile. The mobile trigger ends at the section edge so the closing chapter completes before the stage releases. Photo transitions, clip reveals, copy, chapter navigation and progress all follow the same reversible timeline.
-- On capable desktop devices, a Three.js GLSL stage blends the genuine photo textures and adds restrained refraction, moving reflections, sparse particles and image-plane camera motion. It is image-based 2.5D, not a 3D Mercedes vehicle model; rendering pauses when the stage leaves view. Mobile uses the DOM photo crossfades and a deliberate close-up crop for the detail chapter.
-- Chapter 03 includes accessible hotspots and a moving detail strip that shares the master timeline. The final full-screen photograph carries the campaign statement and a magnetic studio CTA.
-- The DOM photo stack is the no-WebGL fallback. The experience supports small screens and reduced-motion preferences.
-- Seven connected workspace modules with persistent browser-local demo state, simulated creative output edit/regenerate/compare/reject/approve actions, review checklists and an interactive 30-point scorecard.
-- Local Cormorant Garamond and Inter fonts with included OFL license texts.
+Explore how a campaign concept could move from brand context and audience understanding into creative decisions, production planning and evaluation without losing the reasoning between stages.
 
-## Media and verification boundaries
+### Approach
 
-- The collected vehicle photographs are 1024-pixel Flickr preview renditions from the Mercedes-Benz Photopass album credited to Oskar Bakke. They are useful for the prototype and are not full-resolution campaign masters. Before publication, confirm the current usage terms and talent-use window for identifiable people, and credit the photographer as required. See `public/assets/ASSET_NOTES.md` and the source `photo_manifest.csv`.
-- All 13 supplied MP4 clips in the source collection were marked portrait, visibly overlaid and not independently cleared. The site does not use them, remove overlays, or infer that their rights are cleared.
-- The source photos mix daylight and dusk setups. The experience is edited as an emotional campaign sequence; it cannot claim the frames show one literal trip in real-time order.
-- No continuous campaign film is included, so the story uses six stills with explicit chapter transitions and a shader blend on desktop. This is not continuous camera footage.
-- There is no authentic 3D vehicle model in the supplied assets. The product display uses genuine photographed imagery, image-based camera movement and clickable observations; it does not fake vehicle geometry or product details.
-- The audience notes and workspace metrics are illustrative hypotheses / interface examples. They are not validated research, MBI requirements, or Mercedes-Benz campaign results.
-- No AI API, backend, authentication, production database, paid asset or subscription service is used. Workflow edits persist in browser `localStorage` only.
+I treated BRANDPILOT as both a product concept and a working frontend prototype. I mapped the intended workflow into seven modules, then used **The Quiet Arrival** as a concrete campaign context to connect the workspace to a public-facing digital experience.
 
-## Verification completed
+### What I built
 
-- `npm run typecheck` passed.
-- `npm run build` passed with Next.js 16.5.3 and the sibling GSAP dependency; Next generated `/`, `/campaign/the-quiet-arrival`, `/workspace` and `/workspace/[module]`.
-- The local production server started, but HTTP access from the available browser shell timed out and Chrome did not create a screenshot. Frame-to-frame motion, chapter controls and responsive text placement therefore remain unverified in a live browser.
-- The assets were inspected directly. Official model references and the project's visual-system notes are in [DESIGN.md](DESIGN.md).
+The result combines a six-chapter cinematic campaign page with a seven-module workspace. The campaign experience demonstrates scroll choreography and image-based creative technology; the workspace demonstrates how evidence, hypotheses, strategic choices, production dependencies and human review could be organised together.
 
-## Troubleshooting
+### What it demonstrates
 
-- **`npm` is not recognized:** install Node.js 22 LTS and reopen the VS Code terminal so `node` and `npm` are on PATH.
-- **GSAP local dependency cannot be found:** verify `D:\Codex_projects\GSAP\package.json` exists and `package.json` still contains `"gsap": "file:../GSAP"`.
-- **Port 3000 is occupied:** stop the other process or run `npm run dev -- --port 3001` and open `http://localhost:3001`.
-- **WebGL is unavailable:** the campaign falls back to the authentic still image. The rest of the experience remains usable.
-- **Motion is reduced:** the system follows the OS reduced-motion preference and uses the static sequence without pinning or animated shader accents.
-- **The shader does not appear:** the campaign keeps the genuine DOM photographs visible when WebGL is unavailable or the device prefers reduced motion.
+Product framing, workflow architecture, frontend implementation and creative-technology execution. It does **not** demonstrate validated audience insight, live AI capability, approved Mercedes-Benz creative or measurable campaign uplift.
+
+### What I would validate next
+
+Test the workflow with marketing practitioners; validate Indian audience hypotheses through research; verify product information against current official sources; and prototype AI-assisted functions only where source traceability and human review can be maintained.
+
+## Known limitations
+
+- **Frontend prototype only:** no backend, authentication, production database or live campaign integrations.
+- **Local persistence:** workspace edits are stored in the current browser through `localStorage`; they are not shared across users or devices.
+- **No live AI:** generation and regeneration controls demonstrate the interaction model with illustrative content; no AI API or agent is connected.
+- **Audience hypotheses:** India audience notes are strategic hypotheses, not primary research or validated market findings.
+- **Product verification:** product and market details require review against current official sources before any real campaign use.
+- **Measurement:** KPI definitions are planning examples. No analytics events, consent flow, campaign baseline or observed performance data are connected.
+- **Image and video rights:** the vehicle photography uses 1024-pixel Flickr preview renditions from a Mercedes-Benz Photopass album credited to Oskar Bakke. Confirm current image usage terms, photographer-credit requirements and talent-use windows before wider publication. The supplied overlaid portrait MP4 clips are not used in the site and have not been independently cleared.
+- **No continuous campaign film or 3D model:** the campaign is an edited sequence of separate still photographs with explicit chapter transitions. The shader adds effects to image planes; it does not create continuous filmed footage or vehicle geometry.
+
+## Roadmap
+
+1. **Validate the strategy inputs:** replace audience hypotheses with research and practitioner feedback; document source quality and confidence.
+2. **Strengthen product truth:** connect product statements to current, reviewable official sources and make verification status visible.
+3. **Prototype selective AI assistance:** start with one or two well-defined workflows, with evidence traceability, guardrails and human approval.
+4. **Make measurement real:** define event schemas, consent and privacy handling, baselines and a small set of observable KPIs.
+5. **Test with users:** evaluate whether the workflow helps marketing and creative teams make clearer decisions.
+
+## Project notes
+
+- [Design notes](https://github.com/aankiata/brandpilot/blob/main/DESIGN.md)
+- [Asset provenance and review notes](https://github.com/aankiata/brandpilot/blob/main/public/assets/ASSET_NOTES.md)
+- [Photo manifest](https://github.com/aankiata/brandpilot/blob/main/public/assets/photo_manifest.csv)
+
+---
+
+*An independent exploration of how brand strategy, creative work and engineering might connect—not a claim of affiliation or a production-ready marketing platform.*
